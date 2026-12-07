@@ -89,18 +89,141 @@ pre.ascii{background:#f7fafb;border:1px solid var(--line);border-left:4px solid 
 .dev-tags span.tg{font-size:12px;padding:3px 9px;border-radius:99px;background:#E1F5EE;
   color:#0F6E56;border:1px solid #9FE1CB;font-weight:600}
 .dev-table td:first-child,.dev-table td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ==== 角色动作进度表（面板 2） ==== */
+.pg-toolbar{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px;margin:18px 0 4px;
+  box-shadow:0 1px 3px rgba(22,43,59,.04)}
+.pg-sum-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pg-sum-title{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.5px}
+.pg-sum-num{font-size:13px;color:var(--muted)}
+.pg-sum-num b{font-size:24px;font-weight:800;color:#0F6E56}
+.pg-sum-num em{font-style:normal;margin-left:8px;color:#0F6E56;font-weight:700}
+.pg-bar{height:9px;border-radius:99px;background:#eef1f2;margin:11px 0 12px;overflow:hidden}
+.pg-bar i{display:block;height:100%;border-radius:99px;background:#1D9E75;transition:width .35s ease}
+.pg-stats{display:flex;gap:8px;flex-wrap:wrap}
+.pgst{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
+  background:#f6f8f9;border:1px solid var(--line);border-radius:8px;padding:5px 11px;cursor:pointer}
+.pgst b{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.pgst.on{border-color:var(--accent);background:#eaf4f1;color:#0f5c4c}
+.pgst.not_started b{color:#61707c}.pgst.in_progress b{color:#1d6091}
+.pgst.review b{color:#a2600c}.pgst.done b{color:#0F6E56}
+.pg-ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pg-ctrl input,.pg-ctrl select{font:inherit;font-size:13.5px;padding:8px 12px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;color:var(--ink)}
+.pg-ctrl input[type=search]{flex:1;min-width:200px}
+.pg-ctrl input:focus,.pg-ctrl select:focus{outline:none;border-color:var(--accent)}
+.pg-ctrl button{font:inherit;font-size:13.5px;font-weight:700;padding:8px 18px;border-radius:8px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.pg-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.pg-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pgf{font:inherit;font-size:13px;padding:6px 15px;border-radius:99px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);cursor:pointer}
+.pgf:hover{border-color:var(--accent);color:var(--accent)}
+.pgf.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.pg-statusbar{margin-top:12px;font-size:12.5px;color:#4a7a68;background:#f2f8f5;border:1px solid #d5e9e0;
+  border-radius:8px;padding:7px 12px}
+.pg-statusbar.err{color:#a8321f;background:#fdf1ee;border-color:#f0cfc7}
+.pg-statusbar.note{color:#2b5b74;background:#eef4f7;border-color:#cfdfe8}
+.pg-statusbar a{color:#1d6091;text-decoration:none;border-bottom:1px solid #a8c8db}
+
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:12px;margin:18px 0 8px}
+.pc{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;background:#fff;
+  border:1px solid var(--line);border-left:4px solid #c3cdd6;border-radius:11px;padding:12px 13px;
+  transition:box-shadow .16s ease,transform .16s ease,border-color .16s ease}
+.pc:hover{box-shadow:0 6px 18px rgba(22,43,59,.11);transform:translateY(-2px);border-color:#cfe0da}
+.pc:active{transform:translateY(0)}
+.pc.s-not_started{border-left-color:#b7c2cb}
+.pc.s-in_progress{border-left-color:#2b7fbf}
+.pc.s-review{border-left-color:#d19a2e}
+.pc.s-done{border-left-color:#1D9E75;background:#fcfefd}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc-code{font-size:12px;color:#8a97a3;font-variant-numeric:tabular-nums;letter-spacing:.6px}
+.pc-badge{font-size:11.5px;padding:2.5px 10px;border-radius:99px;font-weight:700;background:#f1f4f6;color:#61707c}
+.s-in_progress .pc-badge{background:#e6f2fb;color:#1d6091}
+.s-review .pc-badge{background:#fdf6e9;color:#a2600c}
+.s-done .pc-badge{background:#E1F5EE;color:#0F6E56}
+.pc-name{font-size:15.5px;font-weight:800;color:var(--ink);margin:8px 0 4px;line-height:1.3}
+.pc-meta{font-size:12px;color:var(--muted);line-height:1.5}
+.pc-foot{font-size:11.5px;color:#94a1ab;margin-top:9px;border-top:1px dashed var(--line);padding-top:7px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13.5px;padding:36px 0;
+  border:1px dashed var(--line);border-radius:11px;background:#fbfdfd}
+
+.pg-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+  margin:4px 0 0}
+.pg-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.pg-legend .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dot.ns{background:#b7c2cb}.dot.ip{background:#2b7fbf}.dot.rv{background:#d19a2e}.dot.dn{background:#1D9E75}
+.pg-legend .lg-tip{margin-left:auto;font-style:normal;color:#94a1ab}
+
+.pg-log-wrap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin:20px 0}
+.pg-log-title{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.pg-log-row{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--muted);
+  padding:7px 0;border-top:1px dashed var(--line);flex-wrap:wrap}
+.pg-log-row b{color:var(--ink);font-size:13px;min-width:90px}
+.lg-arrow{color:#0f5c4c;font-weight:600}
+.lg-who{color:#2b5b74;background:#eef4f7;border-radius:6px;padding:1px 8px}
+.lg-time{margin-left:auto;color:#94a1ab;font-variant-numeric:tabular-nums}
+.pg-log-empty{font-size:12.5px;color:#94a1ab}
+
+.pg-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px}
+.pg-modal[hidden]{display:none}
+.pg-mask{position:absolute;inset:0;background:rgba(18,36,48,.42);backdrop-filter:blur(2px)}
+.pg-box{position:relative;width:min(440px,100%);background:#fff;border-radius:14px;padding:20px 22px;
+  box-shadow:0 20px 52px rgba(12,28,40,.26);animation:pgIn .18s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.pg-box-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pg-box-code{font-size:12px;color:#8a97a3;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.pg-box-name{font-size:20px;font-weight:800;color:var(--ink);margin:3px 0 4px}
+.pg-box-meta{font-size:12.5px;color:var(--muted)}
+.pg-close{font:inherit;font-size:22px;line-height:1;border:0;background:transparent;color:#8a97a3;cursor:pointer;padding:2px 6px}
+.pg-close:hover{color:var(--ink)}
+.pg-box-label{font-size:12px;color:var(--muted);margin:18px 0 8px;letter-spacing:.5px}
+.pg-ops{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.pgop{font:inherit;font-size:14px;font-weight:700;padding:11px 12px;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--muted);display:flex;flex-direction:column;
+  align-items:center;gap:3px;transition:all .14s ease}
+.pgop i{font-style:normal;font-size:10.5px;font-weight:600;opacity:.75}
+.pgop:hover{transform:translateY(-1px)}
+.pgop.not_started:hover,.pgop.not_started.on{border-color:#b7c2cb;background:#f1f4f6;color:#4c5b66}
+.pgop.in_progress:hover,.pgop.in_progress.on{border-color:#2b7fbf;background:#e6f2fb;color:#1d6091}
+.pgop.review:hover,.pgop.review.on{border-color:#d19a2e;background:#fdf6e9;color:#a2600c}
+.pgop.done:hover,.pgop.done.on{border-color:#1D9E75;background:#E1F5EE;color:#0F6E56}
+.pgop.on{box-shadow:inset 0 0 0 1px currentColor}
+.pg-box-foot{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pg-box-foot input{flex:1;min-width:160px;font:inherit;font-size:13.5px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.pg-box-foot input:focus{outline:none;border-color:var(--accent)}
+.pg-cancel{font:inherit;font-size:13.5px;padding:9px 18px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);cursor:pointer}
+.pg-box-tip{font-size:11.5px;color:#94a1ab;margin-top:10px;line-height:1.5}
+
+.pg-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:500;max-width:82vw;
+  background:rgba(20,40,52,.94);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:99px;
+  box-shadow:0 10px 30px rgba(10,25,35,.3);transition:opacity .4s ease,transform .4s ease}
+.pg-toast.out{opacity:0;transform:translateX(-50%) translateY(8px)}
+
+@media(max-width:700px){
+  .pg-grid{grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:9px}
+  .pc{padding:10px}
+  .pc-name{font-size:14px}
+  .pg-legend .lg-tip{margin-left:0;width:100%}
+  .pg-ops{grid-template-columns:1fr 1fr}
+}
+@media print{.pg-modal,.pg-toast,.pg-toolbar .pg-ctrl,.pg-filters{display:none!important}}
 </style>
 </head>
 <body>
 <div class="tabbar">
   <div class="brand">奥特曼<span>星域之光</span></div>
   <button class="tabbtn active" data-tab="roster" onclick="switchTab('roster')">初版角色大名单</button>
+  <button class="tabbtn" data-tab="progress" onclick="switchTab('progress')">角色动作进度表</button>
   <button class="tabbtn" data-tab="combat" onclick="switchTab('combat')">战斗系统框架图解</button>
   <button class="tabbtn" data-tab="idle" onclick="switchTab('idle')">挂机卡关与付费框架</button>
 </div>
 
 <div class="panel active" id="panel-roster">
-<header><div class="eyebrow">ULTRAMAN PROJECT / INITIAL ROSTER</div><h1>奥特曼星域之光 · 初版角色大名单（52 人）</h1><p>文档版本：v1.12 ｜ 状态：待评审 ｜ 日期：2026-12-07</p><p>六阵营 · 六职业 · 稀有 / 超稀有两档 ｜ 52 名可收集角色 + 光暗六神魔 + 赛罗小队</p><nav aria-label="名单章节导航"><a href="#role-tags">定位标签说明</a> · <a href="#roster-counts">阵营及职业统计</a> · <a href="#character-references">逐角出场作品与职业技能参考</a> · <a href="#exp-evolution">哥莫拉与雷德王的EXP进化备注</a></nav></header>
+<header><div class="eyebrow">ULTRAMAN PROJECT / INITIAL ROSTER</div><h1>奥特曼星域之光 · 初版角色大名单（52 人）</h1><p>文档版本：v1.13 ｜ 状态：待评审 ｜ 日期：2026-12-07</p><p>六阵营 · 六职业 · 稀有 / 超稀有两档 ｜ 52 名可收集角色 + 光暗六神魔 + 赛罗小队</p><nav aria-label="名单章节导航"><a href="#role-tags">定位标签说明</a> · <a href="#roster-counts">阵营及职业统计</a> · <a href="#character-references">逐角出场作品与职业技能参考</a> · <a href="#exp-evolution">哥莫拉与雷德王的EXP进化备注</a></nav></header>
 <main><h2>一、选角原则与基准</h2>
 <ol><li><strong>选角池</strong>：以已上线版本英雄（约 149 名）为基准，从中筛选初版可玩角色；赛罗小队中火焰战士、镜子骑士、钢铁武士三位为项目既有设定，一并纳入。</li><li><strong>主线剧情顺序</strong>：初版内容按「赛罗剧场版 → 串联迪迦 / 泽塔 → 欧布 → 捷德 → 罗布」的版本顺序推进，选角向该顺序的高人气角色倾斜。</li><li><strong>形态取舍</strong>：基础形态优先入选；高级进阶形态优先采用赛罗与迪迦版本内容；版权以新创华授权范围为准——赛文、泰罗等新创华未获版权的角色不纳入（即便其在奥传2已上线）。</li><li><strong>稀有度两档</strong>：全角色仅「稀有 / 超稀有」两档，终身固定。</li><li><strong>阵营归属规则</strong>：严格遵循项目定稿的「阵营世界观映射」（见下），不按印象自造。</li><li><strong>职业覆盖</strong>：四大常规阵营（光之国度 / 群星之光 / 巨兽荒原 / 暗星盟约）各自内部须覆盖六大职业、每种至少 1 名；光暗六神魔（宇宙传说 + 星域霸权）合计覆盖六大职业各 1 名。</li><li><strong>稀有度判定</strong>：有明确后续强化形态的基础形态优先定稀有，包括捷德原始、泽塔原始及本次采用标准形态的杰斯提斯。后续强化形态单独评估；平行属性形态、首次出场形态和多人合体本身不决定稀有度。常态赛罗、高斯月神和迪迦复合型按已确认方案采用超稀有。常规阵营每阵营至少 6 名超稀有的目标继续记录，当前配额见统计。</li></ol>
 <h2>二、阵营世界观映射（项目定稿，归属的唯一依据）</h2>
@@ -229,66 +352,66 @@ pre.ascii{background:#f7fafb;border:1px solid var(--line);border-left:4px solid 
 <tr><td>3</td><td>黑暗扎基</td><td>远击</td><td>超稀有</td><td>能量、群攻</td></tr>
 </tbody></table></div>
 <hr>
-<h3>4.7 角色编号与开发顺序（开发排期）</h3><div class="dev-card"><div class="dc-top"><div class="dc-title">开发进度 · 基础动作组</div><div class="dc-num"><b>4</b> / 52 已完成 ｜ 7.7%</div></div><div class="dev-bar"><i style="width:7.7%"></i></div><div class="dev-tags"><span class="dt-label">已完成：</span><span class="tg">赛罗 · 001</span><span class="tg">镜子骑士 · 022</span><span class="tg">钢铁武士 · 023</span><span class="tg">火焰战士 · 021</span></div></div>
-<p>角色编号 <strong>001–052</strong> 按阵营顺序固定分配，作为配表、资源命名与工具引用的主键：新增角色只往后追加，已发编号永不重排。<strong>开发顺序 01–52</strong> 与编号解耦，按「六职业先遣 → 主线推进 → PVE 对手 → 阵营铺开 → 六神魔压轴」排布；已完成基础动作的四个角色占据 01–04。</p>
+<h3>4.7 角色编号与开发顺序（开发排期）</h3><div class="dev-card"><div class="dc-top"><div class="dc-title">开发进度 · 基础动作组</div><div class="dc-num"><b>4</b> / 52 已完成 ｜ 7.7%</div></div><div class="dev-bar"><i style="width:7.7%"></i></div><div class="dev-tags"><span class="dt-label">已完成：</span><span class="tg">赛罗 · 3001</span><span class="tg">镜子骑士 · 3022</span><span class="tg">钢铁武士 · 3023</span><span class="tg">火焰战士 · 3021</span></div></div>
+<p>角色编号 <strong>3001–3052</strong> 按阵营顺序固定分配，作为配表、资源命名与工具引用的主键：新增角色只往后追加，已发编号永不重排。<strong>开发顺序 01–52</strong> 与编号解耦，按「六职业先遣 → 主线推进 → PVE 对手 → 阵营铺开 → 六神魔压轴」排布；已完成基础动作的四个角色占据 01–04。</p>
 <p><strong>排期批次</strong></p>
 <ul><li>01–04 已完成基础动作：赛罗、镜子骑士、钢铁武士、火焰战士（赛罗小队）</li><li>05–06 补齐格斗与远击：迪迦复合型、戴拿闪亮。六职业凑齐，形成首支可用小队</li><li>07–12 主线核心：盖亚 V2 → 高斯月神 → 欧布原生 → 泽塔 → 捷德原始 → 特利迦复合</li><li>13–18 PVE 对手首批：怪兽三只 + 反派三名，保证推图有对手</li><li>19–24 光之国主力：雷欧 / 阿斯特拉 / 梦比优斯 / 希卡利 / 麦克斯 / 爱迪</li><li>25–30 群星余部 + 怪兽补充：罗索 / 布鲁 / 格丽乔 / 金古桥 / 哥尔赞 / 美尔巴</li><li>31–36 暗星盟约主力：扎姆夏 / 巴罗萨 / 卡米拉 / 加拉特隆MK2 / 达达 / 那可尔</li><li>37–46 补位收尾：利布特 / 杰斯提斯 / 巴顿 / 格尔吉欧雷吉纳 / 加恩 Q / 贝姆斯塔 / 欧布猛斯王 / 贝利亚 / 巴巴鲁 / 雷弗莱特</li><li>47–52 六神魔压轴：宇宙传说三名 + 星域霸权三名</li></ul>
 <p><strong>动作进度口径</strong>：仅统计「基础动作组」是否完成（待机、行走、普攻、受击、死亡等通用动作），不含技能动作与特效；技能动作完成度另表跟踪。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>开发序</th><th>角色编号</th><th>角色</th><th>阵营</th><th>职业</th><th>稀有度</th><th>动作进度</th></tr></thead>
 <tbody>
-<tr><td>01</td><td>001</td><td>赛罗</td><td>光之国度</td><td>突袭</td><td>超稀有</td><td>已完成·基础动作</td></tr>
-<tr><td>02</td><td>022</td><td>镜子骑士</td><td>群星之光</td><td>支援</td><td>稀有</td><td>已完成·基础动作</td></tr>
-<tr><td>03</td><td>023</td><td>钢铁武士</td><td>群星之光</td><td>守御</td><td>稀有</td><td>已完成·基础动作</td></tr>
-<tr><td>04</td><td>021</td><td>火焰战士</td><td>群星之光</td><td>超能</td><td>稀有</td><td>已完成·基础动作</td></tr>
-<tr><td>05</td><td>012</td><td>迪迦复合型</td><td>群星之光</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>06</td><td>013</td><td>戴拿闪亮</td><td>群星之光</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>07</td><td>014</td><td>盖亚 V2</td><td>群星之光</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>08</td><td>015</td><td>高斯月神</td><td>群星之光</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>09</td><td>016</td><td>欧布原生</td><td>群星之光</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>10</td><td>008</td><td>泽塔</td><td>光之国度</td><td>超能</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>11</td><td>011</td><td>捷德原始</td><td>光之国度</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>12</td><td>020</td><td>特利迦复合</td><td>群星之光</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>13</td><td>024</td><td>哥莫拉</td><td>巨兽荒原</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>14</td><td>025</td><td>雷德王</td><td>巨兽荒原</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>15</td><td>026</td><td>芝顿</td><td>巨兽荒原</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>16</td><td>035</td><td>巴尔坦星人</td><td>暗星盟约</td><td>突袭</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>17</td><td>036</td><td>美弗拉斯星人</td><td>暗星盟约</td><td>支援</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>18</td><td>037</td><td>黑暗梅菲斯特</td><td>暗星盟约</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>19</td><td>005</td><td>雷欧</td><td>光之国度</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>20</td><td>006</td><td>阿斯特拉</td><td>光之国度</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>21</td><td>004</td><td>梦比优斯</td><td>光之国度</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>22</td><td>007</td><td>希卡利</td><td>光之国度</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>23</td><td>002</td><td>麦克斯</td><td>光之国度</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>24</td><td>003</td><td>爱迪</td><td>光之国度</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>25</td><td>017</td><td>罗索烈火</td><td>群星之光</td><td>超能</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>26</td><td>018</td><td>布鲁跃水</td><td>群星之光</td><td>远击</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>27</td><td>019</td><td>格丽乔</td><td>群星之光</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>28</td><td>030</td><td>金古桥</td><td>巨兽荒原</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>29</td><td>027</td><td>哥尔赞</td><td>巨兽荒原</td><td>超能</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>30</td><td>028</td><td>美尔巴</td><td>巨兽荒原</td><td>突袭</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>31</td><td>038</td><td>扎姆夏</td><td>暗星盟约</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>32</td><td>040</td><td>巴罗萨星人</td><td>暗星盟约</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>33</td><td>045</td><td>卡米拉</td><td>暗星盟约</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>34</td><td>046</td><td>加拉特隆MK2</td><td>暗星盟约</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>35</td><td>041</td><td>达达</td><td>暗星盟约</td><td>远击</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>36</td><td>039</td><td>那可尔星人</td><td>暗星盟约</td><td>支援</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>37</td><td>010</td><td>利布特</td><td>光之国度</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>38</td><td>009</td><td>杰斯提斯</td><td>光之国度</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>39</td><td>029</td><td>巴顿</td><td>巨兽荒原</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>40</td><td>031</td><td>格尔吉欧雷吉纳</td><td>巨兽荒原</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>41</td><td>032</td><td>加恩 Q</td><td>巨兽荒原</td><td>支援</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>42</td><td>033</td><td>贝姆斯塔</td><td>巨兽荒原</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>43</td><td>034</td><td>欧布猛斯王</td><td>巨兽荒原</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>44</td><td>044</td><td>贝利亚</td><td>暗星盟约</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>45</td><td>042</td><td>巴巴鲁星人</td><td>暗星盟约</td><td>突袭</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>46</td><td>043</td><td>雷弗莱特星人</td><td>暗星盟约</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
-<tr><td>47</td><td>047</td><td>诺亚</td><td>宇宙传说</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>48</td><td>048</td><td>闪耀迪迦</td><td>宇宙传说</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>49</td><td>049</td><td>光辉赛罗</td><td>宇宙传说</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>50</td><td>050</td><td>电弧贝利亚</td><td>星域霸权</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>51</td><td>051</td><td>雷布朗多星人</td><td>星域霸权</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
-<tr><td>52</td><td>052</td><td>黑暗扎基</td><td>星域霸权</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>01</td><td>3001</td><td>赛罗</td><td>光之国度</td><td>突袭</td><td>超稀有</td><td>已完成·基础动作</td></tr>
+<tr><td>02</td><td>3022</td><td>镜子骑士</td><td>群星之光</td><td>支援</td><td>稀有</td><td>已完成·基础动作</td></tr>
+<tr><td>03</td><td>3023</td><td>钢铁武士</td><td>群星之光</td><td>守御</td><td>稀有</td><td>已完成·基础动作</td></tr>
+<tr><td>04</td><td>3021</td><td>火焰战士</td><td>群星之光</td><td>超能</td><td>稀有</td><td>已完成·基础动作</td></tr>
+<tr><td>05</td><td>3012</td><td>迪迦复合型</td><td>群星之光</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>06</td><td>3013</td><td>戴拿闪亮</td><td>群星之光</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>07</td><td>3014</td><td>盖亚 V2</td><td>群星之光</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>08</td><td>3015</td><td>高斯月神</td><td>群星之光</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>09</td><td>3016</td><td>欧布原生</td><td>群星之光</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>10</td><td>3008</td><td>泽塔</td><td>光之国度</td><td>超能</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>11</td><td>3011</td><td>捷德原始</td><td>光之国度</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>12</td><td>3020</td><td>特利迦复合</td><td>群星之光</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>13</td><td>3024</td><td>哥莫拉</td><td>巨兽荒原</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>14</td><td>3025</td><td>雷德王</td><td>巨兽荒原</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>15</td><td>3026</td><td>芝顿</td><td>巨兽荒原</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>16</td><td>3035</td><td>巴尔坦星人</td><td>暗星盟约</td><td>突袭</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>17</td><td>3036</td><td>美弗拉斯星人</td><td>暗星盟约</td><td>支援</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>18</td><td>3037</td><td>黑暗梅菲斯特</td><td>暗星盟约</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>19</td><td>3005</td><td>雷欧</td><td>光之国度</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>20</td><td>3006</td><td>阿斯特拉</td><td>光之国度</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>21</td><td>3004</td><td>梦比优斯</td><td>光之国度</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>22</td><td>3007</td><td>希卡利</td><td>光之国度</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>23</td><td>3002</td><td>麦克斯</td><td>光之国度</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>24</td><td>3003</td><td>爱迪</td><td>光之国度</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>25</td><td>3017</td><td>罗索烈火</td><td>群星之光</td><td>超能</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>26</td><td>3018</td><td>布鲁跃水</td><td>群星之光</td><td>远击</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>27</td><td>3019</td><td>格丽乔</td><td>群星之光</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>28</td><td>3030</td><td>金古桥</td><td>巨兽荒原</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>29</td><td>3027</td><td>哥尔赞</td><td>巨兽荒原</td><td>超能</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>30</td><td>3028</td><td>美尔巴</td><td>巨兽荒原</td><td>突袭</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>31</td><td>3038</td><td>扎姆夏</td><td>暗星盟约</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>32</td><td>3040</td><td>巴罗萨星人</td><td>暗星盟约</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>33</td><td>3045</td><td>卡米拉</td><td>暗星盟约</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>34</td><td>3046</td><td>加拉特隆MK2</td><td>暗星盟约</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>35</td><td>3041</td><td>达达</td><td>暗星盟约</td><td>远击</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>36</td><td>3039</td><td>那可尔星人</td><td>暗星盟约</td><td>支援</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>37</td><td>3010</td><td>利布特</td><td>光之国度</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>38</td><td>3009</td><td>杰斯提斯</td><td>光之国度</td><td>格斗</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>39</td><td>3029</td><td>巴顿</td><td>巨兽荒原</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>40</td><td>3031</td><td>格尔吉欧雷吉纳</td><td>巨兽荒原</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>41</td><td>3032</td><td>加恩 Q</td><td>巨兽荒原</td><td>支援</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>42</td><td>3033</td><td>贝姆斯塔</td><td>巨兽荒原</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>43</td><td>3034</td><td>欧布猛斯王</td><td>巨兽荒原</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>44</td><td>3044</td><td>贝利亚</td><td>暗星盟约</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>45</td><td>3042</td><td>巴巴鲁星人</td><td>暗星盟约</td><td>突袭</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>46</td><td>3043</td><td>雷弗莱特星人</td><td>暗星盟约</td><td>守御</td><td>稀有</td><td>待开发</td></tr>
+<tr><td>47</td><td>3047</td><td>诺亚</td><td>宇宙传说</td><td>超能</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>48</td><td>3048</td><td>闪耀迪迦</td><td>宇宙传说</td><td>格斗</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>49</td><td>3049</td><td>光辉赛罗</td><td>宇宙传说</td><td>突袭</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>50</td><td>3050</td><td>电弧贝利亚</td><td>星域霸权</td><td>守御</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>51</td><td>3051</td><td>雷布朗多星人</td><td>星域霸权</td><td>支援</td><td>超稀有</td><td>待开发</td></tr>
+<tr><td>52</td><td>3052</td><td>黑暗扎基</td><td>星域霸权</td><td>远击</td><td>超稀有</td><td>待开发</td></tr>
 </tbody></table></div>
 <a id="role-tags"></a>
 <h3>定位标签说明</h3>
@@ -423,7 +546,76 @@ pre.ascii{background:#f7fafb;border:1px solid var(--line);border-left:4px solid 
 <h2>八、资源核对</h2>
 <ul><li>钢铁武士按詹伯特、火焰战士按红莲火焰处理。出场作品按附件中的 52 人及列出的赛罗小队成员整理。</li><li>加拉特隆MK2按强化型号引用资料。绑定工程资源前需核对资源名为“加拉特隆”的资产是否对应 MK2。</li><li>贝利亚（暗星盟约）采用《宇宙英雄之超银河传说》的黑暗巨人形态；电弧贝利亚（星域霸权）为《超决战！贝利亚银河帝国》的强化形态。两者分属不同阵营与职业，各自占用独立首发名额，不视为同一角色重复计入。</li></ul>
 <ul><li>本轮替换角色需核对各自模型、形态与资源编号；不能复用泰迦、托雷基亚、艾雷王、伽古拉、黑暗特利迦、卡露蜜拉的资源编号或技能配置。</li><li>哥莫拉、雷德王均需准备基础形态与对应EX形态的模型、动画及特效，并为进化后的大招、技能1、技能2配置独立技能表现；仍各计1名可收集角色。</li></ul></main>
-<footer>名单 v1.12 ｜ 与战斗系统框架图解、挂机付费框架同源整合 ｜ 待评审</footer>
+<footer>名单 v1.13 ｜ 与战斗系统框架图解、挂机付费框架同源整合 ｜ 待评审</footer>
+</div>
+
+<div class="panel" id="panel-progress">
+
+<header>
+  <div class="eyebrow">ULTRAMAN PROJECT / ACTION PRODUCTION TRACKER</div>
+  <h1>角色动作制作进度表</h1>
+  <p>按角色编号 3001–3052 排序 ｜ 口径：基础动作组（待机 · 行走 · 普攻 · 受击 · 死亡）</p>
+  <p>团队共享：点击任意角色即可切换状态，其他人刷新即可看到最新进度</p>
+</header>
+<main>
+  <div class="pg-toolbar">
+    <div class="pg-sum">
+      <div class="pg-sum-top">
+        <span class="pg-sum-title">基础动作组 · 总进度</span>
+        <span class="pg-sum-num"><b id="pgDone">0</b> / <span id="pgTotal">52</span> 已完成
+          <em id="pgPct">0%</em></span>
+      </div>
+      <div class="pg-bar"><i id="pgBar" style="width:0%"></i></div>
+      <div class="pg-stats" id="pgStats"></div>
+    </div>
+    <div class="pg-ctrl">
+      <input id="pgSearch" type="search" placeholder="搜索角色名或编号，如 赛罗 / 3001">
+      <select id="pgCamp"><option value="all">全部阵营</option><option value="光之国度">光之国度</option><option value="群星之光">群星之光</option><option value="巨兽荒原">巨兽荒原</option><option value="暗星盟约">暗星盟约</option><option value="宇宙传说">宇宙传说</option><option value="星域霸权">星域霸权</option></select>
+      <input id="pgWho" type="text" maxlength="12" placeholder="操作人名字（改动会记录）">
+      <button id="pgRefresh" type="button">刷新</button>
+    </div>
+    <div class="pg-filters" id="pgFilters"></div>
+    <div class="pg-statusbar" id="pgConn">正在连接云端进度数据…</div>
+  </div>
+
+  <div class="pg-grid" id="pgGrid"></div>
+
+  <div class="pg-legend">
+    <span class="lg"><i class="dot ns"></i>未开始</span>
+    <span class="lg"><i class="dot ip"></i>制作中</span>
+    <span class="lg"><i class="dot rv"></i>待验收</span>
+    <span class="lg"><i class="dot dn"></i>已完成</span>
+    <span class="lg-tip">口径仅统计基础动作组，技能动作与特效另表跟踪</span>
+  </div>
+
+  <div class="pg-log-wrap">
+    <div class="pg-log-title">最近变更</div>
+    <div id="pgLog" class="pg-log"><div class="pg-log-empty">暂无记录</div></div>
+  </div>
+</main>
+<footer>角色动作进度表 ｜ 编号 3001–3052 ｜ 数据实时共享 · 待评审</footer>
+
+<div class="pg-modal" id="pgModal" hidden>
+  <div class="pg-mask" data-close="1"></div>
+  <div class="pg-box" role="dialog" aria-modal="true">
+    <div class="pg-box-head">
+      <div>
+        <div class="pg-box-code" id="pgmCode">3001</div>
+        <div class="pg-box-name" id="pgmName">角色</div>
+        <div class="pg-box-meta" id="pgmMeta"></div>
+      </div>
+      <button type="button" class="pg-close" data-close="1" aria-label="关闭">×</button>
+    </div>
+    <div class="pg-box-label">设为</div>
+    <div class="pg-ops" id="pgmOps"></div>
+    <div class="pg-box-foot">
+      <input id="pgmWho" type="text" maxlength="12" placeholder="操作人名字（必填，会记入变更）">
+      <button type="button" class="pg-cancel" data-close="1">取消</button>
+    </div>
+    <div class="pg-box-tip" id="pgmTip"></div>
+  </div>
+</div>
+
 </div>
 
 <div class="panel" id="panel-combat">
@@ -1370,8 +1562,293 @@ function switchTab(name){
   document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-tab')===name);});
   var el=document.getElementById('panel-'+name);
   if(el) el.classList.add('active');
+  try{ history.replaceState(null,'','#'+name); }catch(e){}
   window.scrollTo(0,0);
 }
+(function(){
+  var h=(location.hash||'').replace('#','');
+  if(h && document.getElementById('panel-'+h)) switchTab(h);
+  window.addEventListener('hashchange', function(){
+    var x=(location.hash||'').replace('#','');
+    if(x && document.getElementById('panel-'+x)) switchTab(x);
+  });
+})();
 </script>
+
+<script>
+window.__ROSTER_DATA__ = [{"code": 3001, "dev": 1, "name": "赛罗", "camp": "光之国度", "job": "突袭", "rarity": "超稀有", "status": "done", "operator": "", "updated_at": ""}, {"code": 3002, "dev": 23, "name": "麦克斯", "camp": "光之国度", "job": "远击", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3003, "dev": 24, "name": "爱迪", "camp": "光之国度", "job": "超能", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3004, "dev": 21, "name": "梦比优斯", "camp": "光之国度", "job": "格斗", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3005, "dev": 19, "name": "雷欧", "camp": "光之国度", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3006, "dev": 20, "name": "阿斯特拉", "camp": "光之国度", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3007, "dev": 22, "name": "希卡利", "camp": "光之国度", "job": "支援", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3008, "dev": 10, "name": "泽塔", "camp": "光之国度", "job": "超能", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3009, "dev": 38, "name": "杰斯提斯", "camp": "光之国度", "job": "格斗", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3010, "dev": 37, "name": "利布特", "camp": "光之国度", "job": "守御", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3011, "dev": 11, "name": "捷德原始", "camp": "光之国度", "job": "格斗", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3012, "dev": 5, "name": "迪迦复合型", "camp": "群星之光", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3013, "dev": 6, "name": "戴拿闪亮", "camp": "群星之光", "job": "远击", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3014, "dev": 7, "name": "盖亚 V2", "camp": "群星之光", "job": "守御", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3015, "dev": 8, "name": "高斯月神", "camp": "群星之光", "job": "支援", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3016, "dev": 9, "name": "欧布原生", "camp": "群星之光", "job": "突袭", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3017, "dev": 25, "name": "罗索烈火", "camp": "群星之光", "job": "超能", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3018, "dev": 26, "name": "布鲁跃水", "camp": "群星之光", "job": "远击", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3019, "dev": 27, "name": "格丽乔", "camp": "群星之光", "job": "支援", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3020, "dev": 12, "name": "特利迦复合", "camp": "群星之光", "job": "格斗", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3021, "dev": 4, "name": "火焰战士", "camp": "群星之光", "job": "超能", "rarity": "稀有", "status": "done", "operator": "", "updated_at": ""}, {"code": 3022, "dev": 2, "name": "镜子骑士", "camp": "群星之光", "job": "支援", "rarity": "稀有", "status": "done", "operator": "", "updated_at": ""}, {"code": 3023, "dev": 3, "name": "钢铁武士", "camp": "群星之光", "job": "守御", "rarity": "稀有", "status": "done", "operator": "", "updated_at": ""}, {"code": 3024, "dev": 13, "name": "哥莫拉", "camp": "巨兽荒原", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3025, "dev": 14, "name": "雷德王", "camp": "巨兽荒原", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3026, "dev": 15, "name": "芝顿", "camp": "巨兽荒原", "job": "远击", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3027, "dev": 29, "name": "哥尔赞", "camp": "巨兽荒原", "job": "超能", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3028, "dev": 30, "name": "美尔巴", "camp": "巨兽荒原", "job": "突袭", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3029, "dev": 39, "name": "巴顿", "camp": "巨兽荒原", "job": "突袭", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3030, "dev": 28, "name": "金古桥", "camp": "巨兽荒原", "job": "守御", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3031, "dev": 40, "name": "格尔吉欧雷吉纳", "camp": "巨兽荒原", "job": "远击", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3032, "dev": 41, "name": "加恩 Q", "camp": "巨兽荒原", "job": "支援", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3033, "dev": 42, "name": "贝姆斯塔", "camp": "巨兽荒原", "job": "守御", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3034, "dev": 43, "name": "欧布猛斯王", "camp": "巨兽荒原", "job": "守御", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3035, "dev": 16, "name": "巴尔坦星人", "camp": "暗星盟约", "job": "突袭", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3036, "dev": 17, "name": "美弗拉斯星人", "camp": "暗星盟约", "job": "支援", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3037, "dev": 18, "name": "黑暗梅菲斯特", "camp": "暗星盟约", "job": "超能", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3038, "dev": 31, "name": "扎姆夏", "camp": "暗星盟约", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3039, "dev": 36, "name": "那可尔星人", "camp": "暗星盟约", "job": "支援", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3040, "dev": 32, "name": "巴罗萨星人", "camp": "暗星盟约", "job": "突袭", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3041, "dev": 35, "name": "达达", "camp": "暗星盟约", "job": "远击", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3042, "dev": 45, "name": "巴巴鲁星人", "camp": "暗星盟约", "job": "突袭", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3043, "dev": 46, "name": "雷弗莱特星人", "camp": "暗星盟约", "job": "守御", "rarity": "稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3044, "dev": 44, "name": "贝利亚", "camp": "暗星盟约", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3045, "dev": 33, "name": "卡米拉", "camp": "暗星盟约", "job": "超能", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3046, "dev": 34, "name": "加拉特隆MK2", "camp": "暗星盟约", "job": "守御", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3047, "dev": 47, "name": "诺亚", "camp": "宇宙传说", "job": "超能", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3048, "dev": 48, "name": "闪耀迪迦", "camp": "宇宙传说", "job": "格斗", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3049, "dev": 49, "name": "光辉赛罗", "camp": "宇宙传说", "job": "突袭", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3050, "dev": 50, "name": "电弧贝利亚", "camp": "星域霸权", "job": "守御", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3051, "dev": 51, "name": "雷布朗多星人", "camp": "星域霸权", "job": "支援", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}, {"code": 3052, "dev": 52, "name": "黑暗扎基", "camp": "星域霸权", "job": "远击", "rarity": "超稀有", "status": "not_started", "operator": "", "updated_at": ""}];
+</script>
+<script src="wb-cloud.global.js"></script>
+<script>
+(function(){
+  var CFG = {"endpoint": "https://ultraman-idle-card.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_SLr3PZ53ClGxGxb9M6XFaf_qa3W7ZEO4bxSiaL1vCPuwln5TuB7xUgO"};
+  var LABEL = {not_started:'未开始', in_progress:'制作中', review:'待验收', done:'已完成'};
+  var ORDER = ['not_started','in_progress','review','done'];
+  var BASE = (window.__ROSTER_DATA__ || []).slice();
+  var rows = BASE.map(function(r){ var o={}; for(var k in r){ o[k]=r[k]; } return o; });
+  var map = {}; rows.forEach(function(r){ map[r.code] = r; });
+  var cloud = null, connected = false, filter = 'all', camp = 'all', q = '', polling = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function getWho(){ var v=''; try { v = localStorage.getItem('wb_progress_who') || ''; } catch(e){} return String(v).trim(); }
+  function setWho(v){ try { localStorage.setItem('wb_progress_who', v); } catch(e){} }
+  function fmtTime(t){
+    if(!t) return '';
+    var d = new Date(t); if(isNaN(d.getTime())) return '';
+    function p(n){ return n < 10 ? '0'+n : ''+n; }
+    return (d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function toast(msg){
+    var t = document.createElement('div');
+    t.className = 'pg-toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ t.classList.add('out'); }, 1900);
+    setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 2500);
+  }
+
+  function setConn(ok, msg){
+    var el = $('pgConn');
+    el.className = 'pg-statusbar' + (ok ? '' : ' err');
+    el.innerHTML = msg;
+  }
+
+  function renderStats(){
+    var c = {not_started:0, in_progress:0, review:0, done:0};
+    rows.forEach(function(r){ c[r.status] = (c[r.status] || 0) + 1; });
+    var total = rows.length || 1;
+    var pct = Math.round(c.done * 1000 / total) / 10;
+    $('pgTotal').textContent = rows.length;
+    $('pgDone').textContent = c.done;
+    $('pgPct').textContent = pct + '%';
+    $('pgBar').style.width = pct + '%';
+    var s = '';
+    ORDER.forEach(function(k){
+      s += '<span class="pgst ' + k + (filter === k ? ' on' : '') + '" data-f="' + k + '">'
+         + LABEL[k] + '<b>' + c[k] + '</b></span>';
+    });
+    $('pgStats').innerHTML = s;
+
+    var f = '<button type="button" class="pgf' + (filter === 'all' ? ' active' : '') + '" data-f="all">全部 ' + rows.length + '</button>';
+    ORDER.forEach(function(k){
+      f += '<button type="button" class="pgf' + (filter === k ? ' active' : '') + '" data-f="' + k + '">'
+         + LABEL[k] + ' ' + c[k] + '</button>';
+    });
+    $('pgFilters').innerHTML = f;
+  }
+
+  function cardHTML(r){
+    return '<button type="button" class="pc s-' + r.status + '" data-code="' + r.code + '">'
+      + '<div class="pc-top"><span class="pc-code">' + r.code + '</span>'
+      + '<span class="pc-badge">' + LABEL[r.status] + '</span></div>'
+      + '<div class="pc-name">' + esc(r.name) + '</div>'
+      + '<div class="pc-meta">' + esc(r.camp) + ' · ' + esc(r.job) + ' · ' + esc(r.rarity) + '</div>'
+      + '<div class="pc-foot">' + (r.operator ? esc(r.operator) + ' · ' + fmtTime(r.updated_at) : '未记录操作人')
+      + '</div></button>';
+  }
+
+  function renderGrid(){
+    var qq = q.toLowerCase();
+    var list = rows.filter(function(r){
+      if(filter !== 'all' && r.status !== filter) return false;
+      if(camp !== 'all' && r.camp !== camp) return false;
+      if(qq && (r.name + ' ' + r.code).toLowerCase().indexOf(qq) < 0) return false;
+      return true;
+    });
+    var g = $('pgGrid');
+    g.innerHTML = list.length ? list.map(cardHTML).join('')
+      : '<div class="pg-empty">没有符合条件的角色</div>';
+  }
+
+  function render(){ renderStats(); renderGrid(); }
+
+  // ---- 弹层 ----
+  function openModal(code){
+    var r = map[code]; if(!r) return;
+    $('pgmCode').textContent = r.code;
+    $('pgmName').textContent = r.name;
+    $('pgmMeta').textContent = r.camp + ' · ' + r.job + ' · ' + r.rarity;
+    $('pgmTip').textContent = connected ? '改动会立即同步给所有打开本页的人'
+      : '当前未连接云端，改动只在本地显示';
+    var ops = '';
+    ORDER.forEach(function(k){
+      ops += '<button type="button" class="pgop ' + k + (r.status === k ? ' on' : '') + '" data-s="' + k + '">'
+        + LABEL[k] + (r.status === k ? '<i>当前</i>' : '') + '</button>';
+    });
+    $('pgmOps').innerHTML = ops;
+    $('pgmWho').value = getWho();
+    $('pgModal').hidden = false;
+    $('pgModal').setAttribute('data-code', code);
+    if(!getWho()) setTimeout(function(){ try{ $('pgmWho').focus(); }catch(e){} }, 60);
+  }
+  function closeModal(){ $('pgModal').hidden = true; }
+
+  function save(code, st){
+    var r = map[code]; if(!r) return;
+    var who = (($('pgmWho').value || '').trim() || getWho());
+    if(!who){
+      $('pgmTip').textContent = '请先填写操作人名字，否则无法记录是谁改的';
+      try { $('pgmWho').focus(); } catch(e){}
+      return;
+    }
+    setWho(who);
+    var from = r.status;
+    if(from === st && r.operator === who){ closeModal(); return; }
+
+    r.status = st; r.operator = who; r.updated_at = new Date().toISOString();
+    render(); closeModal();
+
+    if(!connected){
+      toast('已记录到本地，未连接云端不会同步');
+      return;
+    }
+    cloud.database.from('role_action_progress')
+      .update({status: st, operator: who, updated_at: new Date().toISOString()})
+      .eq('role_code', code).select()
+      .then(function(res){
+        if(res.error) throw res.error;
+        if(!res.data || !res.data.length) throw new Error('写入被拒绝或该编号不存在');
+        cloud.database.from('role_action_log').insert({
+          role_code: code, role_name: r.name, from_status: from, to_status: st, operator: who
+        }).then(function(){ loadLog(); }).catch(function(){});
+        toast(r.name + ' → ' + LABEL[st]);
+      })
+      .catch(function(e){
+        r.status = from; render();
+        toast('保存失败：' + ((e && e.message) ? e.message : e));
+        setConn(false, '云端写入失败，请检查网络后点「刷新」重试');
+      });
+  }
+
+  function merge(remote){
+    var hit = 0;
+    (remote || []).forEach(function(x){
+      var r = map[x.role_code];
+      if(!r) return;
+      hit++;
+      r.status = x.status || 'not_started';
+      r.operator = x.operator || '';
+      r.updated_at = x.updated_at || '';
+    });
+    return hit;
+  }
+
+  function load(silent){
+    if(!cloud){ offline('未加载云服务脚本，当前为只读快照'); return; }
+    cloud.database.from('role_action_progress').select('*').order('role_code', {ascending:true})
+      .then(function(res){
+        if(res.error) throw res.error;
+        var hit = merge(res.data);
+        if(!hit) throw new Error('云端暂未返回进度数据');
+        connected = true;
+        setConn(true, '云端已连接 ｜ 共 ' + hit + ' 个角色 ｜ 每 20 秒自动同步 ｜ 最近同步 '
+          + fmtTime(new Date().toISOString()));
+        render();
+      })
+      .catch(function(e){
+        offline('云端连接失败：' + ((e && e.message) ? e.message : e) + '（当前为只读快照）');
+      });
+    if(!silent) loadLog();
+  }
+
+  function offline(msg, soft){
+    connected = false;
+    var el = $('pgConn');
+    el.className = 'pg-statusbar' + (soft ? ' note' : ' err');
+    el.innerHTML = msg;
+    render();
+  }
+
+  function loadLog(){
+    if(!cloud) return;
+    cloud.database.from('role_action_log').select('*').order('created_at', {ascending:false}).limit(8)
+      .then(function(res){
+        if(res.error) throw res.error;
+        var d = res.data || [];
+        if(!d.length){ $('pgLog').innerHTML = '<div class="pg-log-empty">暂无记录</div>'; return; }
+        $('pgLog').innerHTML = d.map(function(x){
+          return '<div class="pg-log-row"><b>' + esc(x.role_name || x.role_code) + '</b>'
+            + '<span class="lg-arrow">' + (LABEL[x.from_status] || '—') + ' → ' + (LABEL[x.to_status] || '—') + '</span>'
+            + '<span class="lg-who">' + esc(x.operator || '匿名') + '</span>'
+            + '<span class="lg-time">' + fmtTime(x.created_at) + '</span></div>';
+        }).join('');
+      })
+      .catch(function(){ /* 日志失败不打扰主流程 */ });
+  }
+
+  // ---- 事件 ----
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var card = t.closest('.pc');
+    if(card){ openModal(parseInt(card.getAttribute('data-code'), 10)); return; }
+    var op = t.closest('.pgop');
+    if(op){
+      save(parseInt($('pgModal').getAttribute('data-code'), 10), op.getAttribute('data-s'));
+      return;
+    }
+    var pfg = t.closest('.pgf');
+    if(pfg){ filter = pfg.getAttribute('data-f'); render(); return; }
+    var stt = t.closest('.pgst');
+    if(stt){ filter = stt.getAttribute('data-f'); render(); return; }
+    if(t.closest('[data-close]')){ closeModal(); return; }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  document.addEventListener('input', function(e){
+    if(e.target.id === 'pgSearch'){ q = e.target.value.trim(); renderGrid(); }
+    if(e.target.id === 'pgCamp'){ camp = e.target.value; renderGrid(); }
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.id === 'pgCamp'){ camp = e.target.value; renderGrid(); }
+  });
+
+  $('pgRefresh').addEventListener('click', function(){
+    setConn(true, '正在刷新…');
+    load(false);
+  });
+
+  // ---- 初始化 ----
+  try {
+    $('pgWho').value = getWho();
+  } catch(e){}
+  render();
+
+  var host = (location.hostname || '');
+  var isCloudHost = (host === 'workbuddy.host' || host.indexOf('.workbuddy.host') > -1
+                     || host === 'workbuddy.link' || host.indexOf('.workbuddy.link') > -1);
+
+  if(!isCloudHost){
+    offline('当前是只读快照版（' + (host || '本地文件') + '）｜ 实时查看与修改请打开项目站：'
+      + '<a href="https://ultraman-idle-card.app.workbuddy.host/roster-combat.html">ultraman-idle-card.app.workbuddy.host/roster-combat.html</a>', true);
+    return;
+  }
+
+  try {
+    if(window.WorkBuddyCloud && WorkBuddyCloud.createWorkBuddyCloud){
+      cloud = WorkBuddyCloud.createWorkBuddyCloud({
+        endpoint: CFG.endpoint,
+        oauthRelayBaseUrl: CFG.oauthRelayBaseUrl,
+        publishableKey: CFG.publishableKey
+      });
+      load(false);
+      polling = setInterval(function(){
+        if(document.hidden) return;
+        load(true);
+      }, 20000);
+    } else {
+      offline('云服务脚本未加载，当前为只读快照', true);
+    }
+  } catch(err){
+    offline('云服务初始化失败：' + (err && err.message ? err.message : err));
+  }
+})();
+</script>
+
 </body>
 </html>
